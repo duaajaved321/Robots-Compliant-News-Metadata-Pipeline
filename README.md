@@ -1,5 +1,7 @@
 # TECHi.com Polite Article Metadata Reader & Sitemap Auditor
 
+### Live Demo: https://robots-compliant-news-metadata-pipeline.streamlit.app/
+
 Clean, modular Python 3.10+ metadata extraction pipeline for **TECHi.com** (`techi_audit.py` & `parsers.py`) featuring dynamic `robots.txt` sitemap discovery, `urllib.robotparser` compliance, `>= 1.1s` rate limiting, and SHA-256 disk caching (`.cache/`).
 
 ---

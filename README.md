@@ -14,7 +14,9 @@ A Python pipeline that discovers published articles from **TECHi.com**, checks c
 
 Explore the deployed dashboard: **[Open the live demo](https://robots-compliant-news-metadata-pipeline.streamlit.app/)**
 
-![TECHi News Metadata Pipeline dashboard](assets/live-demo.webp)
+## Live Demo Screenshot
+
+![Live Demo Screenshot](<live demo ss.png>)
 
 *The dashboard displays collected article records, summary metrics, search, and CSV download.*
 

@@ -16,6 +16,7 @@ from parsers import parse_article_date
 from techi_audit import (
     PoliteFetcher,
     extract_article_metadata,
+    is_candidate_article_url,
     parse_robots_txt,
     parse_sitemap_xml,
 )
@@ -102,3 +103,25 @@ def test_techi_offline_parsing_and_cache(tmp_path: Path) -> None:
     assert cached.from_cache is True
     assert fetcher.network_requests == 0
     assert fetcher.cache_hits == 1
+
+
+def test_candidate_article_url_requires_techi_domain() -> None:
+    assert is_candidate_article_url(
+        "https://techi.com/ai-chip-breakthrough-2026/"
+    )
+    assert is_candidate_article_url(
+        "https://www.techi.com/ai-chip-breakthrough-2026/"
+    )
+    assert is_candidate_article_url(
+        "https://news.techi.com/ai-chip-breakthrough-2026/"
+    )
+
+    assert not is_candidate_article_url(
+        "https://fake-techi.com/ai-chip-breakthrough-2026/"
+    )
+    assert not is_candidate_article_url(
+        "https://www.techi.com.evil.org/ai-chip-breakthrough-2026/"
+    )
+    assert not is_candidate_article_url(
+        "https://example.com/ai-chip-breakthrough-2026/"
+    )

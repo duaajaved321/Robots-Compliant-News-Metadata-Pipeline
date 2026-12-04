@@ -14,7 +14,7 @@ Clean, modular Python 3.10+ metadata extraction pipeline for **TECHi.com** (`tec
 ├── parsers.py              # Relative & editorial date parser (e.g. 'Updated 6 days ago' -> YYYY-MM-DD)
 ├── techi_articles.csv      # Extracted metadata for 20 published TECHi.com articles
 ├── README.md               # Setup, usage, design decisions, and 20-article summary findings
-├── requirements.txt        # Dependencies: requests, beautifulsoup4, pytest
+├── requirements.txt        # Dependencies: streamlit, requests, beautifulsoup4, pytest
 ├── .gitignore              # Excludes .cache/, __pycache__/, .pytest_cache/, and virtual environments
 └── tests/
     └── test_techi.py       # Offline unit & cache tests (zero network access required)

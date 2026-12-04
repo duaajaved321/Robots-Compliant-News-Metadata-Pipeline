@@ -302,7 +302,12 @@ def parse_sitemap_xml(xml_text: str) -> tuple[list[tuple[str, str]], list[tuple[
 def is_candidate_article_url(url: str) -> bool:
     """Heuristic filter so we inspect published articles rather than taxonomy/static pages."""
     parsed = urlparse(url)
-    if parsed.scheme not in {"http", "https"} or not parsed.netloc.endswith("techi.com"):
+    host = (parsed.hostname or "").lower().rstrip(".")
+
+    if parsed.scheme not in {"http", "https"}:
+        return False
+
+    if host != "techi.com" and not host.endswith(".techi.com"):
         return False
 
     path = parsed.path or "/"
